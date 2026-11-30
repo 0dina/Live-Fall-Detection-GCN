@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -37,10 +39,9 @@ class STGCN(nn.Module):
         return x
 
 # Load the pre-trained model (unchanged)
-# model_path = "../AI_Train/Models/stgcn_fall_detection.pth"
 
 
-model_path = "../../AI_Train/Models/stgcn_fall_detection.pth"
+model_path = Path(__file__).resolve().parents[2] / "AI_Train" / "Models" / "stgcn_fall_detection.pth"
 try:
     model = STGCN(in_channels=3, num_joints=18, num_classes=2).to(device)
     model.load_state_dict(torch.load(model_path, map_location=device))

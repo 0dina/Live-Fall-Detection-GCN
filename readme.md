@@ -4,6 +4,19 @@ A simple skeleton-based Graph Convolutional Network (GCN) system for real-time f
 Designed as a baseline/demo for researchers and university students.
 
 by Sejik Park, Seoyoung Choi, Nahyun Park
+## Repository map and working directory
+
+| Location | Purpose |
+| --- | --- |
+| [AI_Train/](AI_Train/) | Dataset preparation and training notebooks |
+| [AI_Train/Models/](AI_Train/Models/) | Saved model weights |
+| [AI_Use/UI_functions/](AI_Use/UI_functions/) | Live inference and UI examples |
+| [AutoReportSystem_Back/](AutoReportSystem_Back/) | Separate Node.js alert backend |
+
+Open the preparation/training notebooks with `AI_Train/` as their working directory. For the live notebooks, use `AI_Use/UI_functions/`. The Python live demo resolves its weights relative to its own file and can be launched from the repository root.
+
+The examples require a compatible PyTorch, OpenCV, MediaPipe, NumPy and pandas environment; training also uses scikit-learn, tqdm and Matplotlib. Versions are not pinned. Configure the separate alert backend and its external services before using notification features.
+
 ## Features
 
 -   Preprocesses the Le2i “Fall Dataset” into CSV skeleton files
@@ -24,7 +37,7 @@ by Sejik Park, Seoyoung Choi, Nahyun Park
    Put that zip file inside a folder named : **Put dataset zip here** at the project root
 
 3. **Generate Skeleton CSVs**
-   Open and run `action_class/Make_dataset.ipynb`.
+   Open and run `AI_Train/Make_dataset.ipynb`.
    This notebook will:
     - Unzip `archive.zip`
     - Split videos into clips
@@ -34,7 +47,7 @@ by Sejik Park, Seoyoung Choi, Nahyun Park
 
 ## Training the Models
 
-Choose one of the two notebooks in `action_class/`:
+Choose one of the two notebooks in `AI_Train/`:
 
 -   **Train_GCN.ipynb**
 
@@ -50,7 +63,7 @@ Steps:
 1. Open your chosen notebook.
 2. Modify any data paths if necessary.
 3. Run all cells.
-4. Trained model weights (`.pth`) will be saved under `action_class/AI_Train/Models/`.
+4. Trained model weights (`.pth`) will be saved under `AI_Train/Models/`.
 
 ---
 
@@ -58,8 +71,8 @@ Steps:
 
 ### Via Jupyter
 
--   `action_class/AI_Use/Live_GCN1.ipynb` – lightweight demo
--   `action_class/AI_Use/Live_GCN2.ipynb` – heavier, more accurate demo
+-   `AI_Use/UI_functions/Live_GCN1.ipynb` – lightweight demo
+-   `AI_Use/UI_functions/Live_GCN2.ipynb` – heavier, more accurate demo
 
 This script:
 
@@ -100,7 +113,7 @@ This script:
    프로젝트 루트에 `Put dataset zip here` 폴더를 만들고, 그 안에 `archive.zip`을 넣으세요.
 
 3. **스켈레톤 CSV 생성**  
-   `action_class/Make_dataset.ipynb` 노트북을 열어 셀을 실행하면:
+   `AI_Train/Make_dataset.ipynb` 노트북을 열어 셀을 실행하면:
     - `archive.zip` 압축 해제
     - 동영상을 클립별로 분할
     - 스켈레톤 키포인트를 train/val 폴더에 CSV 파일로 저장
@@ -109,7 +122,7 @@ This script:
 
 ## 모델 학습
 
-`action_class/` 폴더 내 두 개의 노트북 중 하나를 선택하세요:
+`AI_Train/` 폴더 내 두 개의 노트북 중 하나를 선택하세요:
 
 -   **Train_GCN.ipynb**
 
@@ -125,7 +138,7 @@ This script:
 1. 원하는 노트북을 엽니다.
 2. 필요 시 데이터 경로를 수정합니다.
 3. 모든 셀을 실행합니다.
-4. 학습된 모델 가중치(`.pth`)가 `action_class/AI_Train/Models/`에 저장됩니다.
+4. 학습된 모델 가중치(`.pth`)가 `AI_Train/Models/`에 저장됩니다.
 
 ---
 
@@ -133,14 +146,14 @@ This script:
 
 ### Jupyter에서
 
--   `action_class/AI_Use/Live_GCN1.ipynb` – 경량 데모
--   `action_class/AI_Use/Live_GCN2.ipynb` – 고정밀 데모
+-   `AI_Use/UI_functions/Live_GCN1.ipynb` – 경량 데모
+-   `AI_Use/UI_functions/Live_GCN2.ipynb` – 고정밀 데모
 
 ### Python 스크립트 실행
 
 ```
 
-python action_class/AI_Use/Live_GCN1.py
+python AI_Use/UI_functions/Live_GCN1.py
 
 ```
 
